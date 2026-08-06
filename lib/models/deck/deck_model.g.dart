@@ -18,27 +18,30 @@ class DeckModelAdapter extends TypeAdapter<DeckModel> {
     };
     return DeckModel(
       id: fields[0] as String,
-      topic: fields[1] as String,
-      createdAt: fields[2] as DateTime,
+      name: fields[1] as String,
+      topic: fields[2] as String,
       cardCount: fields[3] as int,
-      lastExportedAt: fields[4] as DateTime?,
+      createdAt: fields[4] as DateTime,
+      exportedToDropbox: fields[5] as bool,
     );
   }
 
   @override
   void write(BinaryWriter writer, DeckModel obj) {
     writer
-      ..writeByte(5)
+      ..writeByte(6)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
-      ..write(obj.topic)
+      ..write(obj.name)
       ..writeByte(2)
-      ..write(obj.createdAt)
+      ..write(obj.topic)
       ..writeByte(3)
       ..write(obj.cardCount)
       ..writeByte(4)
-      ..write(obj.lastExportedAt);
+      ..write(obj.createdAt)
+      ..writeByte(5)
+      ..write(obj.exportedToDropbox);
   }
 
   @override
