@@ -31,7 +31,7 @@ class AuthService {
   }
 
   //  ----- Sign Up -----
-  Future<void> signUpWithEmail({
+  Future<UserModel> signUpWithEmail({
     required String email,
     required String password,
   }) async {
@@ -40,6 +40,7 @@ class AuthService {
         email: email,
         password: password,
       );
+      return _toUserModel(credential.user!);
     } on FirebaseAuthException catch (e) {
       throw _mapAuthException(e);
     } catch (e) {
